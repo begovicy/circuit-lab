@@ -38,3 +38,13 @@ Tests compare 200 seeded voltage dividers with closed-form solutions, and cover 
 This is a linear, ideal, steady-state educational and research solver, not SPICE or electrical safety certification. No AC, transient, semiconductor, thermal, tolerance or physical layout model is included. Do not use the output alone to design or operate hazardous electrical systems.
 
 MIT licensed. [Security](SECURITY.md)
+
+### Additional diagnostics
+
+Tolerance corners: python circuit_lab.py examples/divider.json --tolerance R1=0.05 --tolerance R2=0.05 --node out. Evaluate up to 64 endpoint combinations for 1-6 resistors. These are evaluated corners, not guaranteed global voltage bounds or electrical safety validation.
+
+![Computed diagnostic walkthrough](docs/diagnostics.gif)
+
+[MP4](docs/diagnostics.mp4) | [Result still](docs/diagnostics.png)
+
+Reproduce with Python, Pillow and FFmpeg and the project runtime: python tools/render_diagnostics.py. All numbers are generated from the implementation and bundled or temporary synthetic example data.

@@ -130,12 +130,36 @@ def sweep(net,component,values):
     return result
 
 
+def tolerance_corners(net,tolerances,node):
+    """Evaluate endpoint combinations, not certified continuous extrema."""
+    from itertools import product
+    components,nodes=validate(net)
+    if not isinstance(tolerances,dict) or not 1<=len(tolerances)<=6 or node not in nodes+["0"]:
+        raise ValueError("choose 1-6 resistor tolerances and a known node")
+    resistors={c["name"]:c["value"] for c in components if c["type"]=="R"}
+    keys=sorted(tolerances)
+    for k in keys:
+        if k not in resistors:raise ValueError("unknown resistor")
+        number(tolerances[k],1e-9,.99)
+    nominal=analyze(net)["node_voltage_v"][node]
+    cases=[]
+    for signs in product((-1,1),repeat=len(keys)):
+        values={k:resistors[k]*(1+sign*tolerances[k]) for k,sign in zip(keys,signs)}
+        case={"components":[{**c,"value":values.get(c["name"],c["value"])} for c in components]}
+        cases.append({"resistance_ohm":values,"voltage_v":analyze(case)["node_voltage_v"][node]})
+    return {"node":node,"nominal_v":nominal,"minimum_v":min(c["voltage_v"] for c in cases),
+            "maximum_v":max(c["voltage_v"] for c in cases),"cases":cases,
+            "interpretation":"evaluated corners only; not a certified bound over continuous tolerances"}
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("input",type=Path)
     p.add_argument("--sweep",metavar="COMPONENT")
     p.add_argument("--values",type=float,nargs="+")
     p.add_argument("--output",type=Path)
+    p.add_argument("--tolerance",action="append",default=[],metavar="RESISTOR=FRACTION")
+    p.add_argument("--node")
     args=p.parse_args(argv)
     try:
         with args.input.open("rb") as stream:raw=stream.read(MAX_BYTES+1)
@@ -143,7 +167,15 @@ def main(argv=None):
         net=json.loads(raw,object_pairs_hook=unique)
         if bool(args.sweep)!=bool(args.values):raise ValueError("sweep and values must be used together")
         report={"schema":1,"version":VERSION,"numpy_version":np.__version__,"input_sha256":hashlib.sha256(raw).hexdigest()}
-        if args.sweep:report.update(sweep_component=args.sweep,cases=sweep(net,args.sweep,args.values))
+        if args.tolerance or args.node is not None:
+            if args.sweep or not args.tolerance or args.node is None:raise ValueError("choose tolerances and node instead of sweep")
+            tolerances={}
+            for value in args.tolerance:
+                key,sep,fraction=value.partition("=")
+                if not sep or key in tolerances:raise ValueError("invalid tolerance")
+                tolerances[key]=float(fraction)
+            report["tolerance"]=tolerance_corners(net,tolerances,args.node)
+        elif args.sweep:report.update(sweep_component=args.sweep,cases=sweep(net,args.sweep,args.values))
         else:report["solution"]=analyze(net)
         data=json.dumps(report,indent=2,allow_nan=False)+"\n"
         if args.output:
