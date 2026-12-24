@@ -1,0 +1,25 @@
+{
+  "components": [
+    {
+      "name": "V1",
+      "type": "V",
+      "p": "in",
+      "n": "0",
+      "value": 12
+    },
+    {
+      "name": "R1",
+      "type": "R",
+      "p": "in",
+      "n": "out",
+      "value": 1000
+    },
+    {
+      "name": "R2",
+      "type": "R",
+      "p": "out",
+      "n": "0",
+      "value": 2000
+    }
+  ]
+}
