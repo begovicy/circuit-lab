@@ -106,7 +106,12 @@ def analyze(net):
     power_relative=abs(balance)/max(1e-12,math.fsum(abs(c["power_w"]) for c in flows))
     if max(relative,power_relative,constraint)>1e-7:
         raise ValueError("solution failed independent conservation checks")
+    delivered=math.fsum(-c["power_w"] for c in flows if c["type"]!="R" and c["power_w"]<0)
+    absorbed=math.fsum(c["power_w"] for c in flows if c["type"]!="R" and c["power_w"]>0)
+    dissipated=math.fsum(c["power_w"] for c in flows if c["type"]=="R")
     return {"node_voltage_v":volts,"components":flows,
+            "power_summary_w":{"source_delivered":delivered,"source_absorbed":absorbed,
+                               "resistor_dissipation":dissipated,"residual":math.fsum([delivered,-absorbed,-dissipated])},
             "checks":{"node_kcl_residual_a":residuals,"max_relative_kcl":relative,
                       "relative_voltage_constraint":constraint,"net_power_w":balance,
                       "relative_power_balance":power_relative,

@@ -45,6 +45,12 @@
             "power_w": 0.01190082644628099
           }
         ],
+        "power_summary_w": {
+          "source_delivered": 0.13090909090909092,
+          "source_absorbed": 0.0,
+          "resistor_dissipation": 0.13090909090909092,
+          "residual": 0.0
+        },
         "checks": {
           "node_kcl_residual_a": {
             "in": 0.0,
@@ -99,6 +105,12 @@
             "power_w": 0.023040000000000005
           }
         ],
+        "power_summary_w": {
+          "source_delivered": 0.11520000000000001,
+          "source_absorbed": 0.0,
+          "resistor_dissipation": 0.1152,
+          "residual": 1.3877787807814457e-17
+        },
         "checks": {
           "node_kcl_residual_a": {
             "in": -1.734723475976807e-18,
@@ -153,6 +165,12 @@
             "power_w": 0.032
           }
         ],
+        "power_summary_w": {
+          "source_delivered": 0.096,
+          "source_absorbed": 0.0,
+          "resistor_dissipation": 0.096,
+          "residual": 0.0
+        },
         "checks": {
           "node_kcl_residual_a": {
             "in": 0.0,
@@ -207,6 +225,12 @@
             "power_w": 0.036000000000000004
           }
         ],
+        "power_summary_w": {
+          "source_delivered": 0.07200000000000001,
+          "source_absorbed": 0.0,
+          "resistor_dissipation": 0.07200000000000001,
+          "residual": 0.0
+        },
         "checks": {
           "node_kcl_residual_a": {
             "in": 0.0,
@@ -261,6 +285,12 @@
             "power_w": 0.032
           }
         ],
+        "power_summary_w": {
+          "source_delivered": 0.048,
+          "source_absorbed": 0.0,
+          "resistor_dissipation": 0.048,
+          "residual": 0.0
+        },
         "checks": {
           "node_kcl_residual_a": {
             "in": 0.0,
@@ -315,6 +345,12 @@
             "power_w": 0.027
           }
         ],
+        "power_summary_w": {
+          "source_delivered": 0.03599999999999999,
+          "source_absorbed": 0.0,
+          "resistor_dissipation": 0.036000000000000004,
+          "residual": -1.3877787807814457e-17
+        },
         "checks": {
           "node_kcl_residual_a": {
             "in": 8.673617379884035e-19,
@@ -369,6 +405,12 @@
             "power_w": 0.023040000000000005
           }
         ],
+        "power_summary_w": {
+          "source_delivered": 0.028799999999999992,
+          "source_absorbed": 0.0,
+          "resistor_dissipation": 0.0288,
+          "residual": -6.938893903907228e-18
+        },
         "checks": {
           "node_kcl_residual_a": {
             "in": -8.673617379884035e-19,
@@ -423,6 +465,12 @@
             "power_w": 0.02
           }
         ],
+        "power_summary_w": {
+          "source_delivered": 0.024,
+          "source_absorbed": 0.0,
+          "resistor_dissipation": 0.024,
+          "residual": 0.0
+        },
         "checks": {
           "node_kcl_residual_a": {
             "in": 0.0,

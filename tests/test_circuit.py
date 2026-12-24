@@ -46,3 +46,11 @@ class CircuitTests(unittest.TestCase):
         r=sweep(net,"R",[100,200,400])
         self.assertEqual([round(x["solution"]["components"][1]["current_a"],3) for x in r],[.1,.05,.025])
         self.assertEqual(net["components"][1]["value"],100)
+
+    def test_power_accounting(self):
+        r=analyze(network(component("V1","V","a","0",10),component("V2","V","b","0",5),component("R","R","a","b",100)))
+        p=r["power_summary_w"]
+        self.assertAlmostEqual(p["source_delivered"],.5)
+        self.assertAlmostEqual(p["source_absorbed"],.25)
+        self.assertAlmostEqual(p["resistor_dissipation"],.25)
+        self.assertAlmostEqual(p["residual"],0)
